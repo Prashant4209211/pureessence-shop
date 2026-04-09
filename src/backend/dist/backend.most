@@ -1,0 +1,93 @@
+// Version: 1.0.0
+type ContactId__479742040 = Text;
+type ContactMessage__393656470 =
+  {
+    email : Text;
+    id : ContactId__479742040;
+    message : Text;
+    name : Text;
+    timestamp : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OrderId__197865225 = Text;
+type OrderItem__360714065 =
+  {
+    name : Text;
+    price : Float;
+    productId : ProductId__160010635;
+    quantity : Nat
+  };
+type OrderStatus__804986693 =
+  {#Cancelled; #Delivered; #Pending; #Processing; #Shipped};
+type Order__213156158 =
+  {
+    createdAt : Timestamp__301639476;
+    customerEmail : Text;
+    id : OrderId__197865225;
+    items : [OrderItem__360714065];
+    shippingAddress : Text;
+    status : OrderStatus__804986693;
+    total : Float
+  };
+type ProductCategory__99921143 = {#FMCG; #Oils};
+type ProductId__160010635 = Text;
+type ProductSize__724818715 = Text;
+type Product__287084201 =
+  {
+    category : ProductCategory__99921143;
+    description : Text;
+    featured : Bool;
+    id : ProductId__160010635;
+    imageUrl : Text;
+    ingredients : ?Text;
+    name : Text;
+    price : Float;
+    sizes : [ProductSize__724818715];
+    usageInstructions : Text
+  };
+type ReviewId__496285678 = Text;
+type Review__72229826 =
+  {
+    comment : Text;
+    date : Timestamp__301639476;
+    id : ReviewId__496285678;
+    productId : ProductId__160010635;
+    rating : Nat;
+    reviewerName : Text
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable contactMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactMessage__393656470]];
+      var elementIndex : Nat__490723111
+    };
+  stable newsletterSubscribers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Text]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextContactId : Nat;
+  stable var nextOrderId : Nat;
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__213156158]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__287084201]];
+      var elementIndex : Nat__490723111
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Review__72229826]];
+      var elementIndex : Nat__490723111
+    }
+};

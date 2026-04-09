@@ -1,0 +1,24 @@
+{
+  "overview": "PureEssence is a professional e-commerce website for a business selling oils and FMCG products. It features a modern, mobile-responsive design with product browsing, shopping cart, Stripe checkout, and informational pages.",
+  "features": [
+    "Home page with hero banner and featured products",
+    "Shop page with product grid and Add to Cart",
+    "Product detail pages with reviews and usage instructions",
+    "Shopping cart with quantity management",
+    "Stripe-powered checkout and order confirmation",
+    "About Us, Contact, Privacy Policy, Terms & Conditions, Return & Refund pages",
+    "Newsletter signup",
+    "Mobile-responsive design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "oils",
+    "fmcg",
+    "e-commerce",
+    "shop",
+    "checkout",
+    "stripe",
+    "products"
+  ],
+  "last_updated": "2026-04-09T07:20:02.081Z"
+}

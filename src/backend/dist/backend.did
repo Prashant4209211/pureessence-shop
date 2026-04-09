@@ -1,0 +1,69 @@
+type Timestamp = int;
+type ReviewId = text;
+type Review = 
+ record {
+   comment: text;
+   date: Timestamp;
+   id: ReviewId;
+   productId: ProductId;
+   rating: nat;
+   reviewerName: text;
+ };
+type ProductSize = text;
+type ProductId = text;
+type ProductCategory = 
+ variant {
+   FMCG;
+   Oils;
+ };
+type Product = 
+ record {
+   category: ProductCategory;
+   description: text;
+   featured: bool;
+   id: ProductId;
+   imageUrl: text;
+   ingredients: opt text;
+   name: text;
+   price: float64;
+   sizes: vec ProductSize;
+   usageInstructions: text;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Delivered;
+   Pending;
+   Processing;
+   Shipped;
+ };
+type OrderItem = 
+ record {
+   name: text;
+   price: float64;
+   productId: ProductId;
+   quantity: nat;
+ };
+type OrderId = text;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerEmail: text;
+   id: OrderId;
+   items: vec OrderItem;
+   shippingAddress: text;
+   status: OrderStatus;
+   total: float64;
+ };
+service : {
+  createOrder: (items: vec OrderItem, total: float64, shippingAddress: 
+   text, customerEmail: text) -> (OrderId);
+  getFeaturedProducts: () -> (vec Product) query;
+  getNewsletterSubscribers: () -> (vec text) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductReviews: (productId: ProductId) -> (vec Review) query;
+  getProducts: () -> (vec Product) query;
+  submitContact: (name: text, email: text, message: text) -> ();
+  subscribeNewsletter: (email: text) -> ();
+}
